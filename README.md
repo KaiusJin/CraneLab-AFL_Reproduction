@@ -167,3 +167,80 @@ Current CIFAR-100 AFL results:
 | Sharding | s=5 | 61.10% | 61.10% | 2.40e-10 |
 
 The paper reports `58.56%` for CIFAR-100 with ResNet-18. This reproduction obtains `61.10%`; as with CIFAR-10, the important reproduced claim is the equality between AFL and centralized analytic training across partitions.
+
+## Stage 5: RI / Gamma Ablation
+
+Run:
+
+```bash
+.venv/bin/python experiments/04_ri_ablation.py \
+  --features cache/features/cifar100_resnet18_full.npz \
+  --num-clients 100 \
+  --partition dirichlet \
+  --alpha 0.1 \
+  --gammas 0 0.1 1 10 100
+```
+
+Current CIFAR-100 ablation results:
+
+| Clients | Gamma | With RI | Without RI |
+| ---: | ---: | ---: | ---: |
+| 100 | 0 | 1.10% | 1.10% |
+| 100 | 0.1 | 61.10% | 61.12% |
+| 100 | 1 | 61.10% | 61.10% |
+| 100 | 10 | 61.10% | 60.84% |
+| 100 | 100 | 61.10% | 58.54% |
+| 500 | 0 | 0.98% | 0.98% |
+| 500 | 1 | 61.10% | 60.95% |
+| 500 | 100 | 61.10% | 54.62% |
+| 1000 | 1 | 61.10% | 60.84% |
+| 1000 | 100 | 61.10% | 52.52% |
+
+This reproduces the RI process trend: positive gamma stabilizes the local solves, and RI recovery removes the regularization bias from the final AFL model. `gamma=0` is numerically invalid here because many clients have fewer samples than the 512-dimensional feature vector, making local covariance matrices rank-deficient.
+
+## Stage 6: Client-Number Invariance
+
+Run:
+
+```bash
+.venv/bin/python experiments/05_client_invariance.py \
+  --features cache/features/cifar100_resnet18_full.npz \
+  --partition dirichlet \
+  --alpha 0.1 \
+  --client-counts 100 500 1000 \
+  --gamma 1
+```
+
+Current CIFAR-100 results:
+
+| Clients | AFL Test Accuracy | Centralized Test Accuracy | Relative Error | Client Samples |
+| ---: | ---: | ---: | ---: | ---: |
+| 100 | 61.10% | 61.10% | 3.50e-10 | 228-957 |
+| 500 | 61.10% | 61.10% | 9.96e-10 | 36-224 |
+| 1000 | 61.10% | 61.10% | 1.34e-09 | 15-142 |
+
+This reproduces AFL's client-number invariance: increasing the number of clients changes the local data sizes but not the final aggregated classifier.
+
+## Stage 7: Data-Heterogeneity Invariance
+
+Run:
+
+```bash
+.venv/bin/python experiments/06_heterogeneity_invariance.py \
+  --features cache/features/cifar100_resnet18_full.npz \
+  --num-clients 100 \
+  --alphas 1 0.1 0.01 0.005 \
+  --gamma 1
+```
+
+Current CIFAR-100 results:
+
+| Partition | AFL Test Accuracy | Centralized Test Accuracy | Relative Error | Client Samples |
+| --- | ---: | ---: | ---: | ---: |
+| IID | 61.10% | 61.10% | 3.91e-10 | 500-500 |
+| Dirichlet alpha=1 | 61.10% | 61.10% | 4.00e-10 | 404-655 |
+| Dirichlet alpha=0.1 | 61.10% | 61.10% | 3.50e-10 | 228-957 |
+| Dirichlet alpha=0.01 | 61.10% | 61.10% | 2.82e-10 | 5-1579 |
+| Dirichlet alpha=0.005 | 61.10% | 61.10% | 2.78e-10 | 3-1476 |
+
+This reproduces AFL's data-heterogeneity invariance: the final classifier remains equal to centralized analytic training even as Dirichlet alpha becomes extremely small.

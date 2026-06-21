@@ -50,6 +50,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--alpha", type=float, default=0.1)
     parser.add_argument("--shards-per-client", type=int, default=2)
     parser.add_argument("--gamma", type=float, default=1.0)
+    parser.add_argument("--no-ri", action="store_true")
     parser.add_argument("--seed", type=int, default=7)
     return parser.parse_args()
 
@@ -73,7 +74,7 @@ def main() -> None:
     local_seconds = time.perf_counter() - started_local
 
     started_agg = time.perf_counter()
-    w_aa = aa_law_aggregate(clients, args.gamma)
+    w_aa = aa_law_aggregate(clients, args.gamma, recover=not args.no_ri)
     aa_seconds = time.perf_counter() - started_agg
 
     w_stats = sufficient_statistics_aggregate(clients, args.gamma)
@@ -88,6 +89,7 @@ def main() -> None:
         "alpha": args.alpha if args.partition == "dirichlet" else None,
         "shards_per_client": args.shards_per_client if args.partition == "sharding" else None,
         "gamma": args.gamma,
+        "ri_recovery": not args.no_ri,
         "seed": args.seed,
         "train_samples": int(train_features.shape[0]),
         "test_samples": int(test_features.shape[0]),

@@ -48,8 +48,16 @@ def sufficient_statistics_aggregate(
     return np.linalg.solve(covariance_sum, rhs_sum)
 
 
-def aa_law_aggregate(clients: list[ClientResult], gamma: float) -> np.ndarray:
-    """Aggregate regularized client solutions using AFL's AA Law plus RI recovery."""
+def aa_law_aggregate(
+    clients: list[ClientResult],
+    gamma: float,
+    recover: bool = True,
+) -> np.ndarray:
+    """Aggregate regularized client solutions using AFL's AA Law.
+
+    When recover is true, apply the RI recovery step from AFL Algorithm 1.
+    When false, return the regularized aggregated classifier directly.
+    """
 
     if not clients:
         raise ValueError("at least one client is required")
@@ -82,6 +90,9 @@ def aa_law_aggregate(clients: list[ClientResult], gamma: float) -> np.ndarray:
         client_weight = identity - client_adjust
         weight_r_agg = agg_weight @ weight_r_agg + client_weight @ client.weight_r
         covariance_r_agg = covariance_r_next
+
+    if not recover:
+        return weight_r_agg
 
     covariance_unregularized = covariance_r_agg - len(clients) * gamma * identity
     return np.linalg.solve(covariance_unregularized, covariance_r_agg @ weight_r_agg)
