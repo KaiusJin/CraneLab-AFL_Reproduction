@@ -1,0 +1,11 @@
+dataset,backbone,num_clients,partition,setting,gamma,with_ri_accuracy,without_ri_accuracy,centralized_accuracy
+CIFAR-100,ResNet-18,100,Dirichlet,alpha=0.1,0,0.011,0.011,0.611
+CIFAR-100,ResNet-18,100,Dirichlet,alpha=0.1,0.1,0.611,0.6112,0.611
+CIFAR-100,ResNet-18,100,Dirichlet,alpha=0.1,1,0.611,0.611,0.611
+CIFAR-100,ResNet-18,100,Dirichlet,alpha=0.1,10,0.611,0.6084,0.611
+CIFAR-100,ResNet-18,100,Dirichlet,alpha=0.1,100,0.611,0.5854,0.611
+CIFAR-100,ResNet-18,500,Dirichlet,alpha=0.1,0,0.0098,0.0098,0.611
+CIFAR-100,ResNet-18,500,Dirichlet,alpha=0.1,1,0.611,0.6095,0.611
+CIFAR-100,ResNet-18,500,Dirichlet,alpha=0.1,100,0.611,0.5462,0.611
+CIFAR-100,ResNet-18,1000,Dirichlet,alpha=0.1,1,0.611,0.6084,0.611
+CIFAR-100,ResNet-18,1000,Dirichlet,alpha=0.1,100,0.611,0.5252,0.611

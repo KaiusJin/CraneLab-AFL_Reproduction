@@ -1,0 +1,5 @@
+dataset,backbone,partition,setting,num_clients,gamma,afl_accuracy,centralized_accuracy,relative_error,min_client_samples,max_client_samples
+CIFAR-100,ResNet-18,Dirichlet,alpha=0.1,100,1,0.611,0.611,3.5028613502670013e-10,228,957
+CIFAR-100,ResNet-18,Dirichlet,alpha=0.01,100,1,0.611,0.611,2.8213193077477603e-10,5,1579
+CIFAR-100,ResNet-18,Sharding,s=10,100,1,0.611,0.611,2.870806548086681e-10,500,500
+CIFAR-100,ResNet-18,Sharding,s=5,100,1,0.611,0.611,2.395884914341813e-10,500,500
