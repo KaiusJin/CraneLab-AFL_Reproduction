@@ -1,0 +1,48 @@
+{
+  "afl_test_accuracy": 0.9717112113849358,
+  "afl_test_balanced_accuracy": 0.9359804946011843,
+  "afl_test_confusion_matrix": [
+    [
+      5581,
+      161
+    ],
+    [
+      2,
+      18
+    ]
+  ],
+  "afl_test_macro_f1": 0.5832557933153626,
+  "afl_test_per_class_recall": [
+    0.9719609892023685,
+    0.9
+  ],
+  "afl_train_accuracy": 1.0,
+  "afl_vs_central_relative_error": 9.263550167603936e-10,
+  "alpha": 0.1,
+  "backbone": "deit_small",
+  "central_test_accuracy": 0.9717112113849358,
+  "central_test_balanced_accuracy": 0.9359804946011843,
+  "central_test_macro_f1": 0.5832557933153626,
+  "class_names": [
+    "good",
+    "rust"
+  ],
+  "dataset": "insplad_yoke-suspension",
+  "device": "mps",
+  "elapsed_seconds": 55.295016707998,
+  "feature_dim": 384,
+  "gamma": 1.0,
+  "l2_normalized": true,
+  "manifest": "/Users/kaius/Project/CraneLab/manifests/insplad_yoke-suspension.csv",
+  "manifest_sha256": "8cf000422c3e7151d2ddaf3a89bae6453146da961e804e4ca26c285a6f823dbf",
+  "max_client_samples": 370,
+  "min_client_samples": 5,
+  "num_classes": 2,
+  "num_clients": 5,
+  "partition": "dirichlet",
+  "pretraining": "ImageNet-1K",
+  "random_projection_dim": null,
+  "raw_feature_dim": 384,
+  "test_samples": 5762,
+  "train_samples": 589
+}

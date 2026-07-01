@@ -1,0 +1,48 @@
+{
+  "afl_test_accuracy": 0.921875,
+  "afl_test_balanced_accuracy": 0.923264907135875,
+  "afl_test_confusion_matrix": [
+    [
+      30,
+      1
+    ],
+    [
+      4,
+      29
+    ]
+  ],
+  "afl_test_macro_f1": 0.9218559218559219,
+  "afl_test_per_class_recall": [
+    0.967741935483871,
+    0.8787878787878788
+  ],
+  "afl_train_accuracy": 0.9979757085020243,
+  "afl_vs_central_relative_error": 1.4442111909962078e-10,
+  "alpha": 0.1,
+  "backbone": "deit_small",
+  "central_test_accuracy": 0.921875,
+  "central_test_balanced_accuracy": 0.923264907135875,
+  "central_test_macro_f1": 0.9218559218559219,
+  "class_names": [
+    "good",
+    "rust"
+  ],
+  "dataset": "insplad_polymer-insulator-upper-shackle",
+  "device": "mps",
+  "elapsed_seconds": 14.226952083001379,
+  "feature_dim": 384,
+  "gamma": 1.0,
+  "l2_normalized": true,
+  "manifest": "/Users/kaius/Project/CraneLab/manifests/insplad_polymer-insulator-upper-shackle.csv",
+  "manifest_sha256": "70aa71d4061716671c695451867955d0d304bae7c0a42c930784f84fac685e52",
+  "max_client_samples": 645,
+  "min_client_samples": 11,
+  "num_classes": 2,
+  "num_clients": 5,
+  "partition": "dirichlet",
+  "pretraining": "ImageNet-1K",
+  "random_projection_dim": null,
+  "raw_feature_dim": 384,
+  "test_samples": 64,
+  "train_samples": 1482
+}

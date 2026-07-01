@@ -1,0 +1,57 @@
+{
+  "afl_test_accuracy": 0.9359430604982206,
+  "afl_test_balanced_accuracy": 0.8460906101571064,
+  "afl_test_confusion_matrix": [
+    [
+      19,
+      3,
+      1
+    ],
+    [
+      5,
+      229,
+      4
+    ],
+    [
+      1,
+      4,
+      15
+    ]
+  ],
+  "afl_test_macro_f1": 0.8359704641350211,
+  "afl_test_per_class_recall": [
+    0.8260869565217391,
+    0.9621848739495799,
+    0.75
+  ],
+  "afl_train_accuracy": 1.0,
+  "afl_vs_central_relative_error": 4.9716468079887035e-12,
+  "alpha": 0.1,
+  "backbone": "resnet50",
+  "central_test_accuracy": 0.9359430604982206,
+  "central_test_balanced_accuracy": 0.8460906101571064,
+  "central_test_macro_f1": 0.8359704641350211,
+  "class_names": [
+    "bird-nest",
+    "good",
+    "rust"
+  ],
+  "dataset": "insplad_vari-grip",
+  "device": "mps",
+  "elapsed_seconds": 15.852577332989313,
+  "feature_dim": 2048,
+  "gamma": 1.0,
+  "l2_normalized": true,
+  "manifest": "/Users/kaius/Project/CraneLab/manifests/insplad_vari-grip.csv",
+  "manifest_sha256": "a53a9b2734c99577fc029471ffe72f267afb802e7f9a0181456d22f4c6773a2d",
+  "max_client_samples": 351,
+  "min_client_samples": 87,
+  "num_classes": 3,
+  "num_clients": 5,
+  "partition": "dirichlet",
+  "pretraining": "ImageNet-1K",
+  "random_projection_dim": null,
+  "raw_feature_dim": 2048,
+  "test_samples": 281,
+  "train_samples": 998
+}

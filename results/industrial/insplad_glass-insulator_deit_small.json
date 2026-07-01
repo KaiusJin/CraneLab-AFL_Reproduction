@@ -1,0 +1,48 @@
+{
+  "afl_test_accuracy": 0.7796610169491526,
+  "afl_test_balanced_accuracy": 0.7827586206896552,
+  "afl_test_confusion_matrix": [
+    [
+      28,
+      1
+    ],
+    [
+      12,
+      18
+    ]
+  ],
+  "afl_test_macro_f1": 0.7731440402247856,
+  "afl_test_per_class_recall": [
+    0.9655172413793104,
+    0.6
+  ],
+  "afl_train_accuracy": 0.9840695148443157,
+  "afl_vs_central_relative_error": 3.7800405003151055e-10,
+  "alpha": 0.1,
+  "backbone": "deit_small",
+  "central_test_accuracy": 0.7796610169491526,
+  "central_test_balanced_accuracy": 0.7827586206896552,
+  "central_test_macro_f1": 0.7731440402247856,
+  "class_names": [
+    "good",
+    "missing-cap"
+  ],
+  "dataset": "insplad_glass-insulator",
+  "device": "mps",
+  "elapsed_seconds": 17.37308445799863,
+  "feature_dim": 384,
+  "gamma": 1.0,
+  "l2_normalized": true,
+  "manifest": "/Users/kaius/Project/CraneLab/manifests/insplad_glass-insulator.csv",
+  "manifest_sha256": "12f76722229fdd4f98778484d4a37cf3f6175317e2dcedfd5d32f22fd5569f20",
+  "max_client_samples": 849,
+  "min_client_samples": 7,
+  "num_classes": 2,
+  "num_clients": 5,
+  "partition": "dirichlet",
+  "pretraining": "ImageNet-1K",
+  "random_projection_dim": null,
+  "raw_feature_dim": 384,
+  "test_samples": 59,
+  "train_samples": 1381
+}

@@ -1,0 +1,48 @@
+{
+  "afl_test_accuracy": 0.948,
+  "afl_test_balanced_accuracy": 0.9419642857142857,
+  "afl_test_confusion_matrix": [
+    [
+      138,
+      0
+    ],
+    [
+      13,
+      99
+    ]
+  ],
+  "afl_test_macro_f1": 0.9467029633152397,
+  "afl_test_per_class_recall": [
+    1.0,
+    0.8839285714285714
+  ],
+  "afl_train_accuracy": 0.9950142450142451,
+  "afl_vs_central_relative_error": 3.1924626753179225e-10,
+  "alpha": 0.1,
+  "backbone": "deit_small",
+  "central_test_accuracy": 0.948,
+  "central_test_balanced_accuracy": 0.9419642857142857,
+  "central_test_macro_f1": 0.9467029633152397,
+  "class_names": [
+    "good",
+    "not-good"
+  ],
+  "dataset": "steelblastqc",
+  "device": "mps",
+  "elapsed_seconds": 19.101474958006293,
+  "feature_dim": 384,
+  "gamma": 1.0,
+  "l2_normalized": true,
+  "manifest": "/Users/kaius/Project/CraneLab/manifests/steelblastqc.csv",
+  "manifest_sha256": "6dd6e2b3442c7d31a171243ad0b58d35e3997cb702b917298033898fff85131e",
+  "max_client_samples": 628,
+  "min_client_samples": 2,
+  "num_classes": 2,
+  "num_clients": 5,
+  "partition": "dirichlet",
+  "pretraining": "ImageNet-1K",
+  "random_projection_dim": null,
+  "raw_feature_dim": 384,
+  "test_samples": 250,
+  "train_samples": 1404
+}

@@ -1,0 +1,48 @@
+{
+  "afl_test_accuracy": 0.9880478087649402,
+  "afl_test_balanced_accuracy": 0.9706709956709956,
+  "afl_test_confusion_matrix": [
+    [
+      229,
+      2
+    ],
+    [
+      1,
+      19
+    ]
+  ],
+  "afl_test_macro_f1": 0.9601608380508968,
+  "afl_test_per_class_recall": [
+    0.9913419913419913,
+    0.95
+  ],
+  "afl_train_accuracy": 1.0,
+  "afl_vs_central_relative_error": 1.2586617442254122e-11,
+  "alpha": 0.1,
+  "backbone": "resnet50",
+  "central_test_accuracy": 0.9880478087649402,
+  "central_test_balanced_accuracy": 0.9706709956709956,
+  "central_test_macro_f1": 0.9601608380508968,
+  "class_names": [
+    "good",
+    "rust"
+  ],
+  "dataset": "insplad_lightning-rod-suspension",
+  "device": "mps",
+  "elapsed_seconds": 12.49051941698417,
+  "feature_dim": 2048,
+  "gamma": 1.0,
+  "l2_normalized": true,
+  "manifest": "/Users/kaius/Project/CraneLab/manifests/insplad_lightning-rod-suspension.csv",
+  "manifest_sha256": "2176093825e1ea5925551f476573ddb8ffb9325104a70cbf8dd5d33d91402d84",
+  "max_client_samples": 300,
+  "min_client_samples": 9,
+  "num_classes": 2,
+  "num_clients": 5,
+  "partition": "dirichlet",
+  "pretraining": "ImageNet-1K",
+  "random_projection_dim": null,
+  "raw_feature_dim": 2048,
+  "test_samples": 251,
+  "train_samples": 658
+}

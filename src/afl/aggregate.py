@@ -45,7 +45,7 @@ def sufficient_statistics_aggregate(
         covariance_sum += client.covariance_r - gamma * identity
         rhs_sum += client.covariance_r @ client.weight_r
 
-    return np.linalg.solve(covariance_sum, rhs_sum)
+    return np.linalg.lstsq(covariance_sum, rhs_sum, rcond=None)[0]
 
 
 def aa_law_aggregate(
@@ -95,7 +95,11 @@ def aa_law_aggregate(
         return weight_r_agg
 
     covariance_unregularized = covariance_r_agg - len(clients) * gamma * identity
-    return np.linalg.solve(covariance_unregularized, covariance_r_agg @ weight_r_agg)
+    return np.linalg.lstsq(
+        covariance_unregularized,
+        covariance_r_agg @ weight_r_agg,
+        rcond=None,
+    )[0]
 
 
 def relative_frobenius_error(candidate: np.ndarray, reference: np.ndarray) -> tuple[float, float]:
